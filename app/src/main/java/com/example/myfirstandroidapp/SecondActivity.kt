@@ -72,6 +72,8 @@ class SecondActivity : AppCompatActivity() {
                         // 2. Vytvoříme spojení (toto blokuje, proto jsme na pozadí)
                         val socket = Socket()
                         socket.connect(InetSocketAddress(serverIp, serverPort), 2000)
+                        // Pro připojení přes TLS (např. Tailscale Funnel) použijte místo dvou řádků výše:
+                        // val socket = javax.net.ssl.SSLSocketFactory.getDefault().createSocket(serverIp, serverPort)
                         val writer = PrintWriter(socket.getOutputStream(), true)
 
                         // 3. Pošleme zprávu ve formátu "Jméno: Text"
