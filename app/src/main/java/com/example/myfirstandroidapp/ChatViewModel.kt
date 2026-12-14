@@ -43,6 +43,8 @@ class ChatViewModel : ViewModel() {
 
                 socket = Socket()
                 socket?.connect(InetSocketAddress(ip, port), 2000)
+                // Pro připojení přes TLS (např. Tailscale Funnel) použijte místo dvou řádků výše:
+                // socket = javax.net.ssl.SSLSocketFactory.getDefault().createSocket(ip, port)
 
                 writer = PrintWriter(socket!!.getOutputStream(), true)
 
